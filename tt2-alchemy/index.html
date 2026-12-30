@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a19"><title>TT2 配方合成器</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101a19;color:#eef6f1;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}main{max-width:1000px;margin:auto;padding:24px 16px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.04em;line-height:1.2;margin:0;font-weight:800}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:20px 0 10px}.version{color:#9ab3a9;font-size:13px;white-space:nowrap}button,input{font:inherit}button{cursor:pointer;border:1px solid #3c544c;border-radius:12px;color:#e5f4eb;background:#21342e;padding:10px 12px;font-weight:700;touch-action:manipulation}button:hover{border-color:#6abe97}button:focus-visible,input:focus-visible{outline:2px solid #9de2b6;outline-offset:2px}button:disabled{opacity:.65;cursor:wait}.goalbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}.goalbar button{padding:12px 5px;line-height:1.2;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.goalbar button.active{background:#a8ebbe;border-color:#a8ebbe;color:#142e22;box-shadow:0 3px 18px #79eaa320}.goalbar .emoji{font-size:24px}.panel{border:1px solid #31483f;border-radius:18px;background:#192a25;padding:16px;margin-bottom:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}.panelhead h2{margin:0}.tools{display:flex;gap:6px}.tools button{font-size:13px;padding:7px 10px;background:transparent;color:#c3d6cb}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.tile{min-width:0;border:1px solid #344a42;background:#21342e;border-radius:12px;padding:10px}.tiletitle{font-weight:700;display:flex;align-items:center;gap:7px;white-space:nowrap}.tiletitle .emoji{font-size:25px;line-height:1.1}.rec{font-size:13px;color:#b2c5ba;min-height:40px;margin:3px 0 7px;line-height:1.4;overflow-wrap:anywhere}.rec .rec-emoji{font-size:16px}.fields{display:flex;gap:6px}.field{flex:1;min-width:0}.field label{font-size:12px;display:block;color:#bacbc1;margin-bottom:3px}.field input{text-align:center;width:100%;min-width:0;border:1px solid #426153;border-radius:8px;height:43px;background:#14221d;color:#f5fff8;font-weight:750;font-size:17px;font-variant-numeric:tabular-nums;appearance:textfield}.field input::placeholder{color:#8ba097;font-weight:500}.field input::-webkit-inner-spin-button,.field input::-webkit-outer-spin-button{appearance:none;margin:0}.field.target input{background:#243f31;color:#a9ebbe;border-color:#537c62}.resource .field.target{display:none}.resource .rec{min-height:40px}.calc{width:100%;margin-top:14px;background:#a8ebbe;color:#183124;border-color:#a8ebbe;font-size:17px;padding:14px}.summary{padding:16px;border-radius:13px;background:#263e34;border:1px solid #456c54;margin-bottom:12px}.summary small{display:block;color:#d0e6d6;font-size:14px}.summary strong{display:block;font-size:34px;color:#bdf3cb;font-weight:800;line-height:1.3;overflow-wrap:anywhere}.status{font-size:14px;color:#b5c9bd;margin-top:6px}.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.step,.inv{border-radius:10px;border:1px solid #33493f;background:#21332c;padding:10px;min-width:0;display:flex;align-items:flex-start;gap:8px}.step .emoji{font-size:24px;flex:none}.step .content{min-width:0;flex:1}.step b{display:block;font-size:15px}.step .detail{font-size:13px;color:#bdd0c3;margin-top:2px;overflow-wrap:anywhere}.step .total{font-weight:750;color:#bdf3cb;text-align:right;flex:none;font-variant-numeric:tabular-nums;font-size:14px}.inv{align-items:center;padding:8px;gap:7px}.inv strong{margin-left:auto;color:#c2f3ce;overflow-wrap:anywhere}.inv span{font-size:14px}.empty{color:#adbfB4;margin:6px 0}.source{font-size:13px;color:#a8c0b2;text-decoration:underline}.recipeslist{margin-top:10px}.recipeslist summary{cursor:pointer;font-weight:650;padding:8px 0}.rewards-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.rewardrow{font-size:14px;padding:8px 10px;border:1px solid #344a42;border-radius:8px;background:#20312a;display:flex;justify-content:space-between;gap:8px}.rewardrow strong{color:#bdf3cb;white-space:nowrap}.rewardrow small{display:block;color:#bacbc1}.hint{font-size:13px;color:#b8c9bd;margin:8px 0 0}.hidden{display:none!important}@media(max-width:700px){main{padding:18px 10px 36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel{padding:11px;border-radius:14px}.tile{padding:9px}.goalbar{gap:5px;margin-bottom:13px}.goalbar button{font-size:14px;min-height:61px}.tiletitle .emoji{font-size:23px}.resultgrid{gap:6px}.step{padding:9px 7px;gap:5px}.step .emoji{font-size:19px}.step .total{font-size:13px}.rewards-table{grid-template-columns:1fr}.rec{min-height:36px}.panelhead h2{font-size:18px}}@media(max-width:350px){.step{flex-wrap:wrap}.resultgrid{grid-template-columns:1fr}.tiletitle{font-size:14px}}
+</style></head><body><main>
+<header><h1>配方合成器</h1><span class="version">TT2 · 8.5</span></header>
+<section aria-label="選擇合成目標"><div class="goalbar" id="modes"><button data-mode="-1" class="active" aria-pressed="true"><span class="emoji">🧪</span>素材</button><button data-mode="0" aria-pressed="false"><span class="emoji">🔥</span>火石</button><button data-mode="1" aria-pressed="false"><span class="emoji">🃏</span>萬用卡</button><button data-mode="2" aria-pressed="false"><span class="emoji">🛡️</span>突襲卡</button></div></section>
+<section class="panel" id="inputPanel"><div class="panelhead"><h2 id="inputTitle">素材庫存與目標</h2><div class="tools"><button id="clearTargets">清除目標</button><button id="clearAll">全部清空</button></div></div><div class="grid" id="grid"></div><button class="calc" id="calculate">計算合成</button></section>
+<section class="panel" id="result"><h2>合成結果</h2><div id="output" aria-live="polite"><p class="empty">輸入數量後開始計算。</p></div></section>
+<section class="panel"><h2>資源配方表</h2><div id="rewardList"></div><p class="hint">依 8.5 配方矩陣計算；獎勵以表列數量可重複取得為假設。</p><a class="source" href="https://docs.google.com/spreadsheets/d/1o95Ipwx6NIyFV3LCz9LGNbH9_WELHF-pbpkM31YwXyY/htmlview" target="_blank" rel="noopener">原始配方表</a></section>
+</main>
+<script>
+const names=['黑球','甲蟲','紅寶石','閃電','藍莓','辣椒','水','蚊香','綠毒藥','紫蝴蝶','樹葉','松果','龍麟','火焰','鬼魂','鋼鐵'];
+const icons=['⚫','🪲','♦️','⚡','🫐','🌶️','💧','🌀','🧪','🦋','🍃','🌰','🔶','🔥','👻','🔩'];
+const recipes=[null,null,null,[0,2],[2,2],[0,3],[1,4],[1,5],[6,7],[3,6],[6,9],[4,10],[8,11],[5,12],[12,12],[13,14]];
+const types=['火石','萬用卡','突襲卡'], rewardIcons=['🔥','🃏','🛡️'];
+// Row i holds the reward for pair (i,j), j<=i. C=Currency, W=Wildcards, R=Raid Cards.
+const rows=[
+'C6',
+'C9 R4',
+'- C18 -',
+'- - - R6',
+'C22 - - C28 C38',
+'C19 - - C25 - -',
+'C35 R13 - - - C48 -',
+'- C32 - C35 C45 R14 - -',
+'R18 - C64 - R24 - C84 C78 -',
+'- - C55 C52 C62 C59 - C69 - -',
+'- C92 - R32 - - C118 C112 - - W43',
+'R39 C98 - - - C129 C145 R46 - W39 C199 W56',
+'- - C153 C150 - - - C167 W48 - R76 C254 -',
+'C161 - R57 C167 - - - - C210 C201 C244 - C299 -',
+'- - C315 C312 R107 W80 - - - C346 - C416 W111 - -',
+'- C615 - - C628 C625 C641 W159 C661 R217 W174 - - C767 C912 -'
+];
+const rewardRecipes=[];
+rows.forEach((line,i)=>{const cells=line.split(' ');if(cells.length!==i+1)throw Error('Invalid matrix '+i);cells.forEach((s,j)=>{if(s!=='-')rewardRecipes.push({a:j,b:i,type:'CWR'.indexOf(s[0]),qty:+s.slice(1)})})});
+function materialPlan(stock,target){
+ let reserved=stock.map((v,i)=>Math.min(v,target[i])),available=stock.map((v,i)=>v-reserved[i]),craft=Array(16).fill(0);
+ function trial(id,qty){let d=Array(16).fill(0),c=Array(16).fill(0);d[id]=qty;for(let i=15;i>=0;i--){let need=Math.max(0,d[i]-available[i]);if(!need)continue;if(!recipes[i])return null;c[i]=need;for(const a of recipes[i])d[a]+=need}return {c,next:available.map((v,i)=>v+c[i]-d[i])}}
+ for(let i=3;i<16;i++){let lo=0,hi=target[i]-reserved[i];while(lo<hi){const m=Math.ceil((lo+hi)/2);if(trial(i,m))lo=m;else hi=m-1}if(lo){const p=trial(i,lo);available=p.next;reserved[i]+=lo;p.c.forEach((q,j)=>craft[j]+=q)}}
+ return {craft,final:available.map((v,i)=>v+reserved[i]),rewards:[],total:0,exact:true};
+}
+// Two-phase primal simplex for Ax<=b, x>=0, maximize c*x.
+function lp(A,b,c){
+ const m=b.length,n=c.length,eps=1e-7,B=Array(m),N=Array(n+1),D=Array.from({length:m+2},()=>new Float64Array(n+2));
+ for(let i=0;i<m;i++){for(let j=0;j<n;j++)D[i][j]=A[i][j];B[i]=n+i;D[i][n]=-1;D[i][n+1]=b[i]}
+ for(let j=0;j<n;j++){N[j]=j;D[m][j]=-c[j]}N[n]=-1;D[m+1][n]=1;
+ function pivot(r,s){const p=1/D[r][s];for(let i=0;i<m+2;i++){if(i===r)continue;const factor=D[i][s]*p;if(Math.abs(factor)>1e-14){for(let j=0;j<n+2;j++)if(j!==s)D[i][j]-=D[r][j]*factor}}for(let j=0;j<n+2;j++)if(j!==s)D[r][j]*=p;for(let i=0;i<m+2;i++)if(i!==r)D[i][s]*=-p;D[r][s]=p;[B[r],N[s]]=[N[s],B[r]]}
+ function simplex(phase){const x=phase===1?m+1:m;for(let it=0;it<20000;it++){let s=-1;for(let j=0;j<=n;j++){if(phase===2&&N[j]===-1)continue;if(s===-1||D[x][j]<D[x][s]-eps||(Math.abs(D[x][j]-D[x][s])<=eps&&N[j]<N[s]))s=j}if(D[x][s]>=-eps)return true;let r=-1;for(let i=0;i<m;i++){if(D[i][s]<=eps)continue;if(r===-1||D[i][n+1]/D[i][s]<D[r][n+1]/D[r][s]-eps||(Math.abs(D[i][n+1]/D[i][s]-D[r][n+1]/D[r][s])<=eps&&B[i]<B[r]))r=i}if(r===-1)return false;pivot(r,s)}throw Error('LP iteration limit')}
+ let r=0;for(let i=1;i<m;i++)if(D[i][n+1]<D[r][n+1])r=i;
+ if(D[r][n+1]<-eps){pivot(r,n);if(!simplex(1)||D[m+1][n+1]<-eps)return null;if(Math.abs(D[m+1][n+1])>eps)return null;r=B.indexOf(-1);if(r>=0){let s=0;for(let j=1;j<=n;j++)if(D[r][j]<D[r][s]-eps||(Math.abs(D[r][j]-D[r][s])<=eps&&N[j]<N[s]))s=j;if(Math.abs(D[r][s])>eps)pivot(r,s)}}
+ if(!simplex(2))throw Error('Unbounded');let x=Array(n).fill(0);for(let i=0;i<m;i++)if(B[i]<n&&B[i]>=0)x[B[i]]=D[i][n+1];return {value:D[m][n+1],x};
+}
+function optimize(stock,type,limit=3000){
+ const rr=rewardRecipes.filter(r=>r.type===type),actions=recipes.flatMap((r,i)=>r?[{a:r[0],b:r[1],out:i,qty:0}]:[]).concat(rr);
+ const n=actions.length,c=actions.map(a=>a.qty),A=Array.from({length:16},()=>Array(n).fill(0));
+ actions.forEach((a,j)=>{A[a.a][j]++;A[a.b][j]++;if(a.out!==undefined)A[a.out][j]--});
+ function evaluate(x){let inv=stock.slice(),counts=Array(n).fill(0),score=0;
+  function apply(j,q){const a=actions[j],max=a.a===a.b?Math.floor(inv[a.a]/2):Math.min(inv[a.a],inv[a.b]);q=Math.max(0,Math.min(q,max));inv[a.a]-=q;inv[a.b]-=q;if(a.out!==undefined)inv[a.out]+=q;counts[j]+=q;score+=q*a.qty}
+  for(let j=0;j<n;j++)apply(j,Math.max(0,Math.floor(x[j]+1e-6)));
+  // Improve rounding with immediately available reward pairs.
+  for(const j of Array.from({length:rr.length},(_,i)=>i+13).sort((a,b)=>c[b]-c[a]))apply(j,Infinity);
+  return {counts,score,inv}
+ }
+ let best=evaluate(Array(n).fill(0)),upper=best.score,exact=false,start=Date.now(),stack=[],nodes=0;
+ function solve(bounds){const aa=A.slice(),bb=stock.slice();for(const [j,sign,v] of bounds){const row=Array(n).fill(0);row[j]=sign;aa.push(row);bb.push(v)}return lp(aa,bb,c)}
+ try{const root=solve([]);if(root){upper=Math.max(best.score,Math.floor(root.value+1e-5));stack.push({bounds:[],p:root})}
+ while(stack.length&&Date.now()-start<limit&&nodes<12000){const {bounds,p}=stack.pop();nodes++;if(Math.floor(p.value+1e-5)<=best.score)continue;const candidate=evaluate(p.x);if(candidate.score>best.score)best=candidate;if(Math.floor(p.value+1e-5)<=best.score)continue;
+ let j=-1,frac=0;for(let k=0;k<n;k++){const f=Math.abs(p.x[k]-Math.round(p.x[k]));if(f>1e-5&&f>frac){j=k;frac=f}}if(j<0)continue;
+ let v=p.x[j];for(const constraint of [[j,1,Math.floor(v)],[j,-1,-Math.ceil(v)]]){const b=bounds.concat([constraint]),child=solve(b);if(child&&Math.floor(child.value+1e-5)>best.score)stack.push({bounds:b,p:child})}
+ // depth-first, prefer stronger bound
+ if(stack.length>=2&&stack[stack.length-1].p.value<stack[stack.length-2].p.value){const a=stack.pop(),b=stack.pop();stack.push(a,b)}
+ }
+ exact=stack.length===0||upper<=best.score;
+ if(exact)upper=best.score;else upper=Math.max(best.score,...stack.map(s=>Math.floor(s.p.value+1e-5)));
+ }catch(e){exact=false;upper=null}
+ let craft=Array(16).fill(0),rewards=[];actions.forEach((a,j)=>{let count=best.counts[j];if(!count)return;if(a.out!==undefined)craft[a.out]=count;else rewards.push({...a,count})});
+ return {craft,rewards,final:best.inv,total:best.score,exact,upper,nodes};
+}
+if(typeof module!=='undefined')module.exports={names,icons,recipes,types,rewardRecipes,materialPlan,optimize,lp};
+
+</script><script>
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('zh-Hant'),num=v=>Math.min(1000000,Math.max(0,Math.floor(Number(v)||0)));
+let old={},mode=-1;try{old=JSON.parse(localStorage.getItem('tt2-alchemy-v4'))||{};if(!old.stock){const prev=JSON.parse(localStorage.getItem('recipe-calculator-v1'))||{},map=[0,2,1,3,5,4,6,7,11,8,9,10,12,13,14,15];old={stock:map.map(i=>prev.stock?.[i]),target:map.map(i=>prev.target?.[i])}}}catch(e){}
+function rec(a,b,q=1){return a===b?icons[a]+' × '+fmt(q*2):icons[a]+' × '+fmt(q)+' + '+icons[b]+' × '+fmt(q)}
+function cn(a,b){return names[a]+' + '+names[b]}
+$('grid').innerHTML=names.map((name,i)=>{const p=recipes[i];return '<article class="tile"><div class="tiletitle"><span class="emoji" aria-hidden="true">'+icons[i]+'</span>'+name+'</div><div class="rec">'+(p?'<span class="rec-emoji">'+icons[p[0]]+' + '+icons[p[1]]+'</span><br>'+cn(...p):'基礎素材')+'</div><div class="fields"><div class="field"><label for="s'+i+'">目前</label><input id="s'+i+'" inputmode="numeric" pattern="[0-9]*" placeholder="0" value="'+(num(old.stock?.[i])||'')+'" aria-label="'+name+'目前數量"></div><div class="field target"><label for="t'+i+'">目標</label><input id="t'+i+'" inputmode="numeric" pattern="[0-9]*" placeholder="0" value="'+(num(old.target?.[i])||'')+'" aria-label="'+name+'目標數量"></div></div></article>'}).join('');
+function read(prefix){return names.map((_,i)=>num($(prefix+i).value))}
+function save(){try{localStorage.setItem('tt2-alchemy-v4',JSON.stringify({stock:read('s'),target:read('t'),mode}))}catch(e){}}
+function select(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>{const active=+b.dataset.mode===m;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)});$('inputPanel').classList.toggle('resource',m>=0);$('clearTargets').classList.toggle('hidden',m>=0);$('inputTitle').textContent=m<0?'素材庫存與目標':'素材庫存 · '+types[m]+'最大化';$('calculate').textContent=m<0?'計算合成':'計算最多'+types[m];$('output').innerHTML='<p class="empty">輸入數量後開始計算。</p>';save()}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)select(+b.dataset.mode)});
+$('grid').addEventListener('input',e=>{if(e.target.tagName==='INPUT'){e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,7);save()}});
+$('grid').addEventListener('change',e=>{if(e.target.tagName==='INPUT'){e.target.value=num(e.target.value)||'';save()}});
+$('grid').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
+$('clearTargets').onclick=()=>{names.forEach((_,i)=>$('t'+i).value='');save();$('output').innerHTML='<p class="empty">已清除目標。</p>'};
+$('clearAll').onclick=()=>{names.forEach((_,i)=>{$('s'+i).value='';$('t'+i).value=''});save();$('output').innerHTML='<p class="empty">已清空。</p>'};
+const inventory=(arr)=>'<div class="resultgrid">'+arr.map((q,i)=>q>0?'<div class="inv"><span>'+icons[i]+' '+names[i]+'</span><strong>'+fmt(q)+'</strong></div>':'').join('')+'</div>';
+function step(icon,title,detail,amount){return '<div class="step"><span class="emoji">'+icon+'</span><div class="content"><b>'+title+'</b><div class="detail">'+detail+'</div></div><div class="total">'+amount+'</div></div>'}
+function render(p,target,m){let craftCount=p.craft.reduce((a,b)=>a+b,0),h='';
+ if(m>=0){h='<div class="summary"><small>'+rewardIcons[m]+' '+types[m]+'可獲得</small><strong>'+fmt(p.total)+'</strong><div class="status">'+(p.exact?'已驗證最大值':p.upper!=null?'目前最佳可行解 · 理論上限 '+fmt(p.upper):'目前最佳可行解 · 未驗證最大值')+'</div></div>'}
+ else h='<div class="summary"><small>可執行合成次數</small><strong>'+fmt(craftCount)+'</strong></div>';
+ if(craftCount){h+='<h3>先合成素材</h3><div class="resultgrid">'+p.craft.map((q,i)=>q?step(icons[i],names[i],rec(...recipes[i],q)+'<br>'+cn(...recipes[i]),'× '+fmt(q)):'').join('')+'</div>'}
+ if(p.rewards.length){h+='<h3>兌換'+types[m]+'</h3><div class="resultgrid">'+p.rewards.map(r=>step(rewardIcons[m],cn(r.a,r.b),rec(r.a,r.b,r.count)+'<br>'+fmt(r.qty)+' × '+fmt(r.count),'+'+fmt(r.qty*r.count))).join('')+'</div>'}
+ if(m<0){const achieved=p.final.map((q,i)=>target[i]>0&&q>0?Math.min(q,target[i]):0);if(achieved.some(Boolean))h+='<h3>實際可達成目標</h3>'+inventory(achieved)}
+ if(!craftCount&&!p.rewards.length)h+='<p class="empty">目前無可執行的合成。</p>';
+ h+='<h3>剩餘庫存</h3>'+(p.final.some(Boolean)?inventory(p.final):'<p class="empty">沒有剩餘素材。</p>');$('output').innerHTML=h;
+}
+$('calculate').onclick=()=>{const m=mode,stock=read('s'),target=read('t');save();$('calculate').disabled=true;$('output').innerHTML='<p class="empty">計算中…</p>';$('result').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{try{const p=m<0?materialPlan(stock,target):optimize(stock,m);if(mode===m)render(p,target,m)}catch(e){$('output').innerHTML='<p class="empty">計算未完成，請重新嘗試。</p>';console.error(e)}finally{$('calculate').disabled=false}},30)};
+$('rewardList').innerHTML=types.map((name,i)=>'<details class="recipeslist"><summary>'+rewardIcons[i]+' '+name+' · '+rewardRecipes.filter(r=>r.type===i).length+' 個配方</summary><div class="rewards-table">'+rewardRecipes.filter(r=>r.type===i).sort((a,b)=>b.qty-a.qty).map(r=>'<div class="rewardrow"><span>'+icons[r.a]+' + '+icons[r.b]+'<small>'+cn(r.a,r.b)+'</small></span><strong>+'+fmt(r.qty)+'</strong></div>').join('')+'</div></details>').join('');
+select([-1,0,1,2].includes(old.mode)?old.mode:-1);
+</script></body></html>
+
